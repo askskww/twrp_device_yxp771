@@ -173,10 +173,10 @@ TW_THEME := landscape_hdpi
 # 所以必须用 landscape 主题，用 portrait 会导致 UI 错位（图标被裁、按钮点不到）
 TW_ROTATION := 90
 TW_DEFAULT_LANGUAGE := zh_CN
-# TW_EXTRA_LANGUAGES 不要留空值 —— 空赋值在部分 TWRP 分支里会被当作"启用全部语言"，
-# 导致编译时打包大量用不到的语言包、增大镜像体积。
-# 如需多语言，写成 true；不需要就整行注释掉。
-# TW_EXTRA_LANGUAGES := true
+# 启用完整语言包（必设为 true，否则 twres/languages 里不会有 zh_CN.xml）
+# 实测证据：Run #17 产物 twres/languages/ 只有 19 种欧洲语言，没有中文。
+# 估算体积增加：约 30-60 KB 压缩后，当前余量 921,600 B，完全够用。
+TW_EXTRA_LANGUAGES := true
 TW_INCLUDE_CRYPTO := false          # ro.crypto.state=unencrypted，暂不需要 FBE
 TW_INCLUDE_CRYPTO_FBE := false
 TW_INCLUDE_FBE_METADATA_DECRYPT := false
@@ -231,6 +231,8 @@ TW_NO_SCREEN_BLANK := true
 # 亮度：不要设太高，长时间停在 TWRP 界面防烧屏/过热
 TW_MAX_BRIGHTNESS := 2047
 TW_DEFAULT_BRIGHTNESS := 700
+# 电池百分比：部分 MTK 设备在 recovery 下读不到电量，不设会显示 0%
+# TW_NO_BATT_PERCENT := true
 
 # 需要排查触屏时，临时打开下面这行（会快速写满日志，调试完关掉）
 # TW_EVENT_LOGGING := true
