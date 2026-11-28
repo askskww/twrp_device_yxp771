@@ -66,7 +66,14 @@ TARGET_PREBUILT_KERNEL := device/youxuepai/yxp_771_pad/prebuilt/Image.gz
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 
 # 打包参数：与 header 实测一致（见下方交叉验证）
-BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 buildvariant=userdebug
+# ⚠️ 不要在这里写 buildvariant！
+#   build/make/core/Makefile 第 909 行会自动追加：
+#     INTERNAL_KERNEL_CMDLINE += buildvariant=$(TARGET_BUILD_VARIANT)
+#   lunch 目标是 -eng，所以它会追加 buildvariant=eng。
+#   若这里再写一个，结果会变成：
+#     bootopt=... buildvariant=userdebug buildvariant=eng（重复！）
+#   原厂 recovery 只有一个 buildvariant=userdebug，为了尽量贴近，这里只写 bootopt。
+BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_HASH_TYPE := sha1
