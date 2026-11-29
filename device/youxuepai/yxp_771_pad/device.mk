@@ -57,3 +57,15 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # 必须与 BoardConfig.mk 里 BOARD_SUPER_PARTITION_GROUPS 的组名一致
 # 组名为 yxp_dynamic_partitions，对应变量前缀 BOARD_YXP_DYNAMIC_PARTITIONS_*
 # （PRODUCT_LOCALES 在 twrp_yxp_771_pad.mk 里统一定义，此处不重复）
+# ===== 精简：移除 TWRP 不需要的组件，给中文语言包腾空间 =====
+# 背景：Run #20 启用 TW_EXTRA_LANGUAGES 后镜像 35,256,320 B > 33,554,432 B 分区
+# 超出 1,701,888 B。以下三个模块可以安全移除：
+#   - fastbootd             1,244,448 B  本机 A-only，无 fastbootd 需求
+#   - bash                  1,067,768 B  只用 sh (toybox) 就够
+#   - libclang_rt.ubsan..     784,096 B  UBSan 运行时，仅调试用
+# 合计可减 ~2.95 MB，中文语言包约需 1.6 MB，净赚约 1.3 MB。
+# 注：Android 的 PRODUCT_PACKAGES 支持 "-pkg" 语法做排除。
+PRODUCT_PACKAGES += \
+    -fastbootd \
+    -bash \
+    -libclang_rt.ubsan_standalone
