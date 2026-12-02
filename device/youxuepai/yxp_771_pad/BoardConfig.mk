@@ -73,7 +73,19 @@ BOARD_KERNEL_IMAGE_NAME := Image.gz
 #   若这里再写一个，结果会变成：
 #     bootopt=... buildvariant=userdebug buildvariant=eng（重复！）
 #   原厂 recovery 只有一个 buildvariant=userdebug，为了尽量贴近，这里只写 bootopt。
-BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
+# ⭐ 2026-12-02 修正：照搬 U86（洋葱落叶 TWRP）的两个关键 cmdline 参数
+#   U86 的完整 cmdline:
+#     bootopt=64S3,32N2,64N2 androidboot.selinux=permissive
+#     androidboot.init_fatal_reboot_target=system buildvariant=eng
+#   两个参数的用意义:
+#     androidboot.selinux=permissive
+#       → 强制 SELinux 宽松模式。TWRP 的 init 和 recovery 程序需要这个才能
+#         自由读写分区、挂载/格式化等。若为 enforcing，会被 avc denied 卡住。
+#     androidboot.init_fatal_reboot_target=system
+#       → init 遇到致命错误时不要进入无限重启循环，直接重启到 system。
+#         这是防止「刷错 recovery 后无限重启」的救命伞。
+#   buildvariant 不在本行写，由 build/make/core/Makefile:909 自动追加为 eng。
+BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 androidboot.selinux=permissive androidboot.init_fatal_reboot_target=system
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_HASH_TYPE := sha1
