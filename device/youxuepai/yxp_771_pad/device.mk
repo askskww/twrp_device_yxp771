@@ -12,9 +12,20 @@ LOCAL_PATH := device/youxuepai/yxp_771_pad
 # 在编译期直接打包到 ramdisk 根目录（/etc/recovery.fstab）。
 # 再拷一份到 system/etc 会产生两份 fstab，TWRP 以 /etc/recovery.fstab 为准，
 # 多余的副本只会占用空间并可能造成混淆。
+# ⭐ 2026-12-02 修正：完全照搬 U86（洋葱落叶）的 rc 集合。
+#   U86 能用同样内核启动 TWRP，它的 rc 是关键参考。
+#   之前我自写的 mt8788.rc 用 configfs 方式配 USB，但内核实际基于 android_usb，
+#   导致 init 阶段 USB 初始化失败 → 无限重启。
+#   U86 的做法：
+#     1. mt8788.rc / mt6771.rc 完全保持原厂内容（1361 B，未改动）
+#     2. USB 由独立的 init.recovery.usb.rc（4988 B）处理，走 android_usb 框架
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/root/init.recovery.mt8788.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt8788.rc \
-    $(LOCAL_PATH)/recovery/root/init.recovery.mt6771.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6771.rc
+    $(LOCAL_PATH)/recovery/root/init.recovery.mt6771.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6771.rc \
+    $(LOCAL_PATH)/recovery/root/init.recovery.usb.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.usb.rc \
+    $(LOCAL_PATH)/recovery/root/init.recovery.hlthchrg.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.hlthchrg.rc \
+    $(LOCAL_PATH)/recovery/root/init.recovery.ldconfig.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.ldconfig.rc \
+    $(LOCAL_PATH)/recovery/root/init.recovery.service.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.service.rc
 
 # 触摸 / 显示 / 传感器驱动全部内建在内核里，无需 external .ko
 # wifi/bt 的 .ko 在 TWRP 中不使用，不拷
