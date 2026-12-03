@@ -195,7 +195,13 @@ TW_DEFAULT_LANGUAGE := zh_CN
 # 启用完整语言包（必设为 true，否则 twres/languages 里不会有 zh_CN.xml）
 # 实测证据：Run #17 产物 twres/languages/ 只有 19 种欧洲语言，没有中文。
 # 估算体积增加：约 30-60 KB 压缩后，当前余量 921,600 B，完全够用。
-TW_EXTRA_LANGUAGES := true
+# TW_EXTRA_LANGUAGES : 暂不开启（不打包中文语言包）
+#   原因：开启后会打包 extra-languages 里的 zh_CN/zh_TW/ja/lk 以及
+#         中文字体 DroidSansFallback.ttf（3.55 MB），
+#         镜像从 32.6 MB 涨到 35.2 MB，超出 32 MB 分区 1.7 MB。
+#         尝试精简 fastbootd/bash/ubsan 失败（PRODUCT_PACKAGES -= 无效）。
+#   后续：若能搞定体积精简（改 vendor/twrp/config/packages.mk），再开启。
+# TW_EXTRA_LANGUAGES := true
 TW_INCLUDE_CRYPTO := false          # ro.crypto.state=unencrypted，暂不需要 FBE
 TW_INCLUDE_CRYPTO_FBE := false
 TW_INCLUDE_FBE_METADATA_DECRYPT := false
