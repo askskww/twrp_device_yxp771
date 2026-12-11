@@ -201,7 +201,7 @@ TW_DEFAULT_LANGUAGE := zh_CN
 #         镜像从 32.6 MB 涨到 35.2 MB，超出 32 MB 分区 1.7 MB。
 #         尝试精简 fastbootd/bash/ubsan 失败（PRODUCT_PACKAGES -= 无效）。
 #   后续：若能搞定体积精简（改 vendor/twrp/config/packages.mk），再开启。
-# TW_EXTRA_LANGUAGES := true
+TW_EXTRA_LANGUAGES := true
 TW_INCLUDE_CRYPTO := false          # ro.crypto.state=unencrypted，暂不需要 FBE
 TW_INCLUDE_CRYPTO_FBE := false
 TW_INCLUDE_FBE_METADATA_DECRYPT := false
