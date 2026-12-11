@@ -376,6 +376,17 @@ jobs:
           echo "=== diff ==="
           diff -u /tmp/core_Makefile.orig "$MK" || true
           echo "OK core/Makefile 补丁完成"
+      - name: 精简 TWRP 默认包（为中文腾空间）
+        run: |
+          set -e
+          PKG=workspace/vendor/twrp/config/packages.mk
+          if [ ! -f "$PKG" ]; then
+            echo "::error::missing $PKG"; exit 1
+          fi
+          cp "$PKG" /tmp/packages.mk.orig
+          echo "=== before ==="; cat "$PKG"
+          python3 tools/pkgcut.py
+          echo "=== after ==="; wc -c "$PKG"; cat "$PKG"
       - name: 编译
         run: |
           cd workspace
