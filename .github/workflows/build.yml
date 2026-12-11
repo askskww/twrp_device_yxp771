@@ -381,12 +381,18 @@ jobs:
           set -e
           PKG=workspace/vendor/twrp/config/packages.mk
           if [ ! -f "$PKG" ]; then
-            echo "::error::missing $PKG"; exit 1
+            echo "::error::missing $PKG"
+            ls -la workspace/vendor/twrp/config/ 2>/dev/null || true
+            exit 1
           fi
-          cp "$PKG" /tmp/packages.mk.orig
-          echo "=== before ==="; cat "$PKG"
-          python3 tools/pkgcut.py
-          echo "=== after ==="; wc -c "$PKG"; cat "$PKG"
+          echo "=== before ==="
+          wc -c "$PKG"
+          cat "$PKG"
+          sed -i -E '/^[[:space:]]*(bash|htop|lsof|nano|vim|openvpn|powertop|e2fsck)[[:space:]]*\\[[:space:]]*$/d' "$PKG"
+          sed -i -E '/^[[:space:]]*\\[[:space:]]*$/d' "$PKG"
+          echo "=== after ==="
+          wc -c "$PKG"
+          cat "$PKG"
       - name: 编译
         run: |
           cd workspace
